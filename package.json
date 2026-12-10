@@ -1,0 +1,31 @@
+{
+  "name": "propostas-behood",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assessor de propostas: briefing -> proposta comercial. Feito por Michel Brotherhood.",
+  "scripts": {
+    "dev": "next dev -p 3030",
+    "prebuild": "node scripts/stamp.mjs",
+    "build": "next build",
+    "start": "npx serve out -l 3031",
+    "test": "tsx scripts/test-engine.ts",
+    "setup": "node scripts/setup.mjs",
+    "seed:sql": "tsx scripts/emit-seed.ts"
+  },
+  "dependencies": {
+    "@fontsource/cabin": "^5.2.0",
+    "@fontsource/exo-2": "^5.3.0",
+    "next": "^16.4.6",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.166.0"
+  }
+}

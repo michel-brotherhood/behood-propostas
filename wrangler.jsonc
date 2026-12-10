@@ -1,0 +1,26 @@
+{
+  "name": "propostas-behood",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // o Worker roda antes dos assets só nestas rotas; o resto é servido direto (grátis e sem invocação)
+    "run_worker_first": ["/api/*", "/p/*", "/c/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "propostas-behood",
+      "database_id": "TROQUE-PELO-ID-DO-D1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // reenvio diário das cópias de contratos que falharam
+  "triggers": { "crons": ["17 9 * * *"] },
+  "vars": {
+    "EMAIL_FROM": "Behood Contratos <webmaster@behood.com.br>",
+    "OWNER_EMAIL": "webmaster@behood.com.br",
+    "SMTP_HOST": "smtp.titan.email"
+  }
+}
