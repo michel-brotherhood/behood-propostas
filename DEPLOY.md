@@ -80,3 +80,10 @@ Menu **Contratos** (`/contratos/`), com o mesmo login. O cliente assina em `/c/<
 - Ordem do documento: apresentação → o que está incluído (Essential, Premium) → comparativo → investimento → metodologia, manutenção opcional, responsabilidades e considerações → condições e aceite.
 - Pagamento: Essential 50/50 (R$ 1.750 + R$ 1.750); Premium 50/25/25 (R$ 3.250 + R$ 1.625 + R$ 1.625). Manutenção (Essential Care R$ 250/mês, Premium Care R$ 350/mês) está só como texto na seção opcional e nas condições.
 - Nenhuma migração nova. Valores, textos e seções são editáveis em Pacotes e Seções.
+
+## v17.1 · Zostty: chatbot no Premium e serviços opcionais
+A proposta da Zostty já criada no banco **não** é atualizada pelo `npm run setup` (a seed é idempotente). Para aplicar a nova versão:
+`npx wrangler d1 execute propostas-behood --remote --file=db/update-zostty.sql`
+- Premium passa a incluir **Chatbot de atendimento no website** (escopo, destaques e comparativo); valor continua R$ 6.500.
+- Nova seção **Serviços opcionais**: Agentes de IA e Pentest, ambos com valor mediante consulta (também citado nas condições).
+- O SQL reescreve o conteúdo e mantém id, número, status, cliente e slug. Edições manuais feitas no painel nesse conteúdo são perdidas. O link publicado só muda após **Atualizar link**.
