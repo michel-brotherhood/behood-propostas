@@ -95,3 +95,14 @@ writeFileSync(
     `SELECT ${q(zt.id)}, ${q(zslug)}, json_set(json(${q(JSON.stringify(zt))}), '$.number', 'BH-' || strftime('%Y', 'now') || '-' || printf('%03d', (SELECT COUNT(*) + 1 FROM proposals))), NULL, NULL, ${q(ts)}, ${q(ts)}\n` +
     `WHERE NOT EXISTS (SELECT 1 FROM proposals WHERE json_extract(data, '$.client.company') = 'Zostty');\n`,
 );
+
+// Zostty já existente: reescreve o conteúdo com a versão atual (chatbot no Premium, opcionais). Mantém id, número, status, datas, cliente e slug.
+writeFileSync(
+  new URL('../db/update-zostty.sql', import.meta.url),
+  `-- Feito por Michel Brotherhood\n-- Atualiza a Zostty existente (chatbot no Premium; Agentes de IA e Pentest como opcionais, valor mediante consulta).\n` +
+    `-- Perde edições manuais feitas no conteúdo pelo painel. Mantém id, número, status, cliente e slug. O link público só muda após "Atualizar link".\n` +
+    `UPDATE proposals SET updated_at = ${q(ts)}, data = json_set(json(${q(JSON.stringify(zt))}),\n` +
+    `  '$.id', id, '$.number', json_extract(data, '$.number'), '$.status', json_extract(data, '$.status'),\n` +
+    `  '$.createdAt', json_extract(data, '$.createdAt'), '$.client', json_extract(data, '$.client')\n` +
+    `) WHERE json_extract(data, '$.client.company') = 'Zostty';\n`,
+);

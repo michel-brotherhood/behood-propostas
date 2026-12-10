@@ -60,6 +60,7 @@ export function buildZostty(seq = 4, now = new Date()): Proposal {
         'Páginas institucionais independentes',
         'Navegação e arquitetura de informação aprimoradas',
         'Website bilíngue: português e inglês',
+        'Chatbot de atendimento no website',
       ]],
       ['Zostty App Store', [
         'Todos os recursos da modalidade Essential',
@@ -112,6 +113,14 @@ export function buildZostty(seq = 4, now = new Date()): Proposal {
     ], {
       intro: 'Após a entrega, a Zostty poderá contratar um serviço mensal de manutenção técnica para acompanhamento e sustentação do website.',
       note: 'A contratação da manutenção é opcional e independente do investimento de desenvolvimento. Os limites de atendimento e níveis de serviço serão estabelecidos em contrato específico.',
+    }),
+
+    sec('after', 'Opcionais', 'Serviços opcionais', [
+      ['Agentes de IA', ['Valor mediante consulta']],
+      ['Pentest (teste de intrusão)', ['Valor mediante consulta']],
+    ], {
+      intro: 'Serviços adicionais, que podem ser contratados junto ou depois do projeto.',
+      note: 'Escopo e investimento definidos sob consulta, após entendermos a necessidade da Zostty. Não estão incluídos nos valores dos planos.',
     }),
 
     sec('after', 'Responsabilidades', 'Responsabilidades e condições gerais', [
@@ -171,6 +180,7 @@ export function buildZostty(seq = 4, now = new Date()): Proposal {
     highlights: [
       'UX/UI de alto padrão, design system e efeitos de Glassmorphism',
       'Site bilíngue: português e inglês',
+      'Chatbot de atendimento no website',
       'Página individual por aplicativo, com galeria de imagens',
       'Contagem de downloads e indicadores por aplicativo',
       'Google Analytics, eventos de conversão e consentimento de cookies',
@@ -199,6 +209,7 @@ export function buildZostty(seq = 4, now = new Date()): Proposal {
     row('Estatísticas de downloads', 'não', 'sim'),
     row('Google Analytics', 'não', 'sim'),
     row('Versão em inglês', 'não', 'sim'),
+    row('Chatbot de atendimento', 'não', 'sim'),
     row('Prazo estimado', '', '', 'delivery'),
     row('Investimento', '', '', 'price'),
   ];
@@ -210,7 +221,7 @@ export function buildZostty(seq = 4, now = new Date()): Proposal {
     status: 'rascunho',
     createdAt: iso, updatedAt: iso,
     validityDays: 15,
-    briefing: 'Zostty: website institucional e App Store própria para distribuição de aplicativos Android (APK). Duas modalidades: Essential (R$ 3.500, 10 a 15 dias úteis, 50/50) e Premium (R$ 6.500, 15 a 20 dias úteis, 50/25/25). Manutenção opcional: Essential Care R$ 250/mês e Premium Care R$ 350/mês.',
+    briefing: 'Zostty: website institucional e App Store própria para distribuição de aplicativos Android (APK). Duas modalidades: Essential (R$ 3.500, 10 a 15 dias úteis, 50/50) e Premium (R$ 6.500, 15 a 20 dias úteis, 50/25/25). Manutenção opcional: Essential Care R$ 250/mês e Premium Care R$ 350/mês. Opcionais: agentes de IA e Pentest, valor mediante consulta.',
     client: { name: 'Zostty', company: 'Zostty', contact: '', segment: 'Tecnologia · recompensas digitais' },
     headline: 'Zostty: website institucional e App Store para o lançamento da marca',
     understanding: 'Desenvolvimento de uma presença digital estratégica para a Zostty, com foco em posicionamento de marca, credibilidade, experiência do usuário e distribuição de seus aplicativos. O projeto será desenvolvido com identidade visual personalizada, alinhada ao posicionamento da Zostty como um ecossistema tecnológico de recompensas digitais, transmitindo inovação, segurança e confiança. Apresentamos duas modalidades, Essential e Premium; você escolhe uma delas e os valores não se somam.',
@@ -231,6 +242,7 @@ export function buildZostty(seq = 4, now = new Date()): Proposal {
       'Zostty Premium: R$ 6.500,00, sendo 50% na contratação (R$ 3.250,00), 25% na aprovação visual (R$ 1.625,00) e 25% na entrega (R$ 1.625,00). Prazo estimado de 15 a 20 dias úteis.',
       'Os prazos são contados após a confirmação da contratação e a disponibilização dos materiais necessários.',
       'Manutenção opcional e independente: Essential Care R$ 250,00/mês e Premium Care R$ 350,00/mês, com níveis de serviço definidos em contrato específico.',
+      'Agentes de IA e Pentest são serviços opcionais, com valor mediante consulta.',
       'Custos de infraestrutura, armazenamento, tráfego, licenças e serviços de terceiros não estão inclusos.',
     ],
     budgetHint: { min: null, max: null },
