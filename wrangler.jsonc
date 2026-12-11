@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "propostas-behood",
-      "database_id": "TROQUE-PELO-ID-DO-D1",
+      "database_id": "f8768739-bbb1-4d20-8e22-21f0eb261191",
       "migrations_dir": "migrations"
     }
   ],
