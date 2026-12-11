@@ -56,21 +56,18 @@ function Portfolio() {
   );
 }
 
-function Cover({ p, who, totalDays, until, expired }: { p: Proposal; who: string; totalDays: number; until: Date; expired: boolean }) {
-  const prazo = p.plans?.length === 1 ? p.plans[0].delivery : p.plans?.length ? p.plans.map((pl) => `${pl.name}: ${pl.delivery}`).join(' · ') : `${totalDays} dias após aprovação`;
+function Cover({ p, until, expired }: { p: Proposal; until: Date; expired: boolean }) {
   return (
       <header className="doc-cover">
         <div className="hero__emblem">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/logo-256.webp" alt="Behood" width={256} height={256} />
         </div>
-        <p className="hero__kicker">Proposta comercial · {p.number}</p>
+        <p className="hero__kicker">Proposta comercial · {new Date(p.createdAt).getFullYear()}</p>
         <h1 className="doc-title">{p.headline}</h1>
-        <p className="doc-for">Preparada para <strong>{who}</strong>{p.client.name && p.client.company ? ` · ${p.client.name}` : ''}</p>
         <ul className="doc-meta">
           <li><span>Emitida em</span>{dateBR(p.createdAt)}</li>
           <li><span>Válida até</span>{dateBR(until)}</li>
-          <li><span>Prazo</span>{prazo}</li>
         </ul>
         {expired && (
           <p className="doc-expired" role="status">
@@ -119,7 +116,7 @@ function ProposalDocBody({ p, mode, onAccept }: { p: Proposal; mode: 'preview' |
 
   return (
     <article className="doc" aria-label={`Proposta ${p.number}`}>
-      <Cover p={p} who={who} totalDays={totalDays} until={until} expired={expired} />
+      <Cover p={p} until={until} expired={expired} />
 
       <Panel label="Entendimento" title="O que entendemos">
         <p>{p.understanding}</p>
@@ -265,7 +262,7 @@ function PlansDoc({ p, mode, who, until, expired, sel, setSel, totals, onAccept 
 
   return (
     <article className="doc" aria-label={`Proposta ${p.number}`}>
-      <Cover p={p} who={who} totalDays={0} until={until} expired={expired} />
+      <Cover p={p} until={until} expired={expired} />
 
       <Panel label="Apresentação" title={`${who} e o que buscamos`}>
         <p>{p.understanding}</p>
