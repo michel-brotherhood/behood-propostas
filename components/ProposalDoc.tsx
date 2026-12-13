@@ -221,6 +221,7 @@ function ProposalDocBody({ p, mode, onAccept }: { p: Proposal; mode: 'preview' |
       <footer className="doc-foot">
         <p><strong>{BRAND.name}</strong> · {BRAND.owner}</p>
         <p><a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> · <a href={BRAND.whatsapp}>{BRAND.phoneDisplay}</a>{p.showPortfolio !== false && <> · <a href={BRAND.portfolio} target="_blank" rel="noopener noreferrer">Portfólio</a></>}</p>
+        <p>CNPJ 23.418.960/0001-71 · Rio de Janeiro, Brasil</p>
       </footer>
     </article>
   );
@@ -433,6 +434,7 @@ function PlansDoc({ p, mode, who, until, expired, sel, setSel, totals, onAccept 
       <footer className="doc-foot">
         <p><strong>{BRAND.name}</strong> · {BRAND.owner}</p>
         <p><a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> · <a href={BRAND.whatsapp}>{BRAND.phoneDisplay}</a>{p.showPortfolio !== false && <> · <a href={BRAND.portfolio} target="_blank" rel="noopener noreferrer">Portfólio</a></>}</p>
+        <p>CNPJ 23.418.960/0001-71 · Rio de Janeiro, Brasil</p>
       </footer>
     </article>
   );
