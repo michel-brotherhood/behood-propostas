@@ -87,3 +87,9 @@ A proposta da Zostty já criada no banco **não** é atualizada pelo `npm run se
 - Premium passa a incluir **Chatbot de atendimento no website** (escopo, destaques e comparativo); valor continua R$ 6.500.
 - Nova seção **Serviços opcionais**: Agentes de IA e Pentest, ambos com valor mediante consulta (também citado nas condições).
 - O SQL reescreve o conteúdo e mantém id, número, status, cliente e slug. Edições manuais feitas no painel nesse conteúdo são perdidas. O link publicado só muda após **Atualizar link**.
+
+## Proposta Vanessa Oliveira (site de busca por psicólogas)
+Criada como **rascunho** em `db/seed-vanessa.sql` (idempotente: rodar de novo não duplica nem altera outras propostas). O link só existe após **Publicar link** no painel.
+- Um escopo e duas condições de pagamento: R$ 4.200 por etapa (50/30/20: R$ 2.100 + R$ 1.260 + R$ 840) ou R$ 3.570 à vista (15% de desconto, R$ 630). Prazo de 15 a 25 dias úteis.
+- Ordem do documento: objetivo → escopo → etapas e prazo → investimento → próximo passo → condições → aceite.
+- Para criar no banco: `npx wrangler d1 execute propostas-behood --remote --file=db/seed-vanessa.sql` (ou `npm run setup`).
