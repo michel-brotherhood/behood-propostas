@@ -100,5 +100,5 @@ Criada como **rascunho** em `db/seed-vanessa.sql` (idempotente: rodar de novo n�
 
 ## Deploy automático com banco (Workers Builds)
 Propostas novas entram como migração em `migrations/` (INSERT idempotente, sempre como rascunho). Para o deploy aplicar sozinho, em Cloudflare → Worker `propostas-behood` → Settings → Builds, troque o **Deploy command** para:
-`npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`
-O token de build precisa de permissão **D1: Edit**. Depois disso, cada merge na `main` publica o site e cria as propostas novas no banco; é só abrir o painel e clicar em **Publicar link**.
+`npm run deploy:ci`
+(o script aplica as migrações e faz o deploy; evita problemas de interpretação do comando encadeado na Cloudflare). O token de build precisa de permissão **D1: Edit**. Depois disso, cada merge na `main` publica o site e cria as propostas novas no banco; é só abrir o painel e clicar em **Publicar link**.
