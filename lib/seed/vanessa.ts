@@ -20,9 +20,11 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
         'Cadastro, login e edição do próprio perfil',
         'Campos definidos no início do projeto: CRP, apresentação, dados de contato e informações usadas nos filtros, como especialidade e modalidade de atendimento',
       ]],
-      ['3. Liberação dos perfis', [
-        'A cliente confere o CRP de cada cadastro e informa à Behood quais perfis liberar',
-        'A Behood publica os perfis aprovados; apenas eles aparecem nos resultados públicos',
+      ['3. Aprovação do CRP, feita com a Behood', [
+        'A psicóloga se cadastra e o perfil fica pendente, sem aparecer nos resultados',
+        'A cliente confere o CRP e avisa a Behood, por mensagem, quais perfis aprovar ou recusar',
+        'A Behood publica os perfis aprovados; só eles aparecem nos resultados públicos',
+        'Não há painel administrativo: a cliente não aprova diretamente no site',
       ]],
       ['4. Questionário público e resultados', [
         'Visitantes respondem ao questionário e consultam os resultados sem criar conta',
@@ -42,9 +44,10 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       ['Tudo do plano Essencial', [
         'Página de apresentação, área reservada para psicólogas, questionário público, resultados e publicação',
       ]],
-      ['Painel administrativo e aprovação do CRP', [
-        'Painel simples para a equipe da cliente consultar cadastros pendentes, conferir o CRP e aprovar ou recusar perfis, sem depender da Behood',
-        'Apenas perfis aprovados aparecem nos resultados públicos',
+      ['Painel administrativo e aprovação do CRP, feita pela cliente', [
+        'A psicóloga se cadastra e o perfil fica pendente, sem aparecer nos resultados',
+        'A equipe da cliente confere o CRP no painel e aprova ou recusa o perfil com um clique',
+        'O perfil aprovado é publicado na hora, sem depender da Behood; só ele aparece nos resultados públicos',
       ]],
       ['SEO técnico', [
         'Título, descrição e endereço amigável em cada página pública',
@@ -68,7 +71,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
 
   const essencial: Plan = {
     id: 'essencial', name: 'Plano Essencial', flag: 'Para começar', flagTone: 'cyan', price: 2040,
-    tagline: 'Página de apresentação, área das profissionais e busca por questionário. A liberação dos perfis é feita pela Behood.',
+    tagline: 'Página de apresentação, área das profissionais e busca por questionário. A cliente confere o CRP e a Behood publica os perfis.',
     delivery: '10 a 15 dias úteis', warranty: 'Manutenção inclusa por 3 meses após a publicação', revisions: '1 rodada, dentro do escopo',
     payment: 'Por etapas ou à vista', leadIn: '',
     schedule: [
@@ -110,7 +113,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       'Painel administrativo para aprovar ou recusar cadastros',
       'SEO técnico: indexação, títulos, descrições e velocidade',
       'Google Search Console configurado',
-      'Aprovação do CRP pela própria equipe da cliente',
+      'Aprovação do CRP pela própria equipe da cliente, com publicação imediata do perfil',
       'Manutenção inclusa por 3 meses após a publicação',
     ],
   };
@@ -121,7 +124,8 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
     row('Cadastro, login e perfil das psicólogas', 'sim', 'sim'),
     row('Questionário público e resultados', 'sim', 'sim'),
     row('Contato direto com a profissional', 'sim', 'sim'),
-    row('Aprovação do CRP', 'Pela Behood, sob solicitação', 'No painel, pela equipe da cliente'),
+    row('Quem aprova o CRP', 'A cliente confere e avisa a Behood', 'A equipe da cliente, direto no painel'),
+    row('Quando o perfil é publicado', 'Quando a Behood publica', 'Na hora da aprovação'),
     row('Painel administrativo', 'não', 'sim'),
     row('SEO técnico', 'não', 'sim'),
     row('Manutenção inclusa', '3 meses', '3 meses'),
@@ -151,7 +155,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       'Com o aceite da proposta, a primeira entrega acontece na própria semana: a página de apresentação, para validação.',
       'Os dois planos incluem uma rodada de ajustes dentro do escopo e manutenção por 3 meses após a publicação, para correção de erros e atualizações técnicas necessárias ao funcionamento do site.',
       'Após 3 meses de uso, a manutenção será negociada.',
-      'No plano Essencial, a liberação dos perfis é feita pela Behood, a partir da aprovação informada pela cliente. No plano Completo, a aprovação é feita pela equipe da cliente no painel administrativo.',
+      'Aprovação do CRP: no plano Essencial, a cliente confere o CRP e avisa a Behood, que publica os perfis aprovados (não há painel). No plano Completo, a equipe da cliente aprova ou recusa os perfis diretamente no painel administrativo, e o perfil é publicado na hora.',
       'O SEO técnico do plano Completo prepara o site para ser encontrado nos buscadores; não garante posição nos resultados do Google.',
       'Domínio, hospedagem e eventuais serviços de terceiros são pagos à parte.',
       'O prazo é contado a partir do aceite, do pagamento inicial e do recebimento dos campos e materiais necessários para começar.',

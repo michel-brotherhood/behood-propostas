@@ -95,7 +95,7 @@ Criada como **rascunho** em `db/seed-vanessa.sql` (idempotente: rodar de novo n�
   - **Completo** (recomendado): R$ 4.200 por etapa (2.100 + 1.260 + 840, total não exibido no cartão) ou R$ 3.000 à vista (desconto de R$ 1.200). Painel administrativo + SEO técnico.
   - Prazo de 10 a 15 dias úteis nos dois. Manutenção inclusa por 3 meses após a publicação; depois, negociada.
 - Primeira entrega (página de apresentação) na semana do aceite. Operacionalmente, no Essencial cada aprovação de CRP exige uma ação da Behood.
-- As migrações `0005` e `0006_update_vanessa.sql` reescrevem o conteúdo da Vanessa já criada pela 0004 (mantém id, número, status, cliente e slug). Se ela já tinha link publicado, use **Atualizar link** no painel.
+- As migrações `0005`, `0006` e `0007_update_vanessa.sql` reescrevem o conteúdo da Vanessa já criada pela 0004 (mantém id, número, status, cliente e slug). Se ela já tinha link publicado, use **Atualizar link** no painel.
 - Ordem do documento: objetivo → escopo → etapas e prazo → investimento → próximo passo → condições → aceite.
 - Para criar no banco: `npx wrangler d1 execute propostas-behood --remote --file=db/seed-vanessa.sql` (ou `npm run setup`).
 
