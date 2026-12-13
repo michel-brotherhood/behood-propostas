@@ -375,7 +375,7 @@ function PlansDoc({ p, mode, who, until, expired, sel, setSel, totals, onAccept 
                           onClick={(e) => { e.stopPropagation(); setSel(pl.id); setPayBy((s) => ({ ...s, [pl.id]: o.id })); }}
                           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setSel(pl.id); setPayBy((s) => ({ ...s, [pl.id]: o.id })); } }}
                         >
-                          <span className="payopt__h"><b>{o.label}</b><span>{brl(optTotal(o))}</span></span>
+                          <span className="payopt__h"><b>{o.label}</b>{!o.hideTotal && <span>{brl(optTotal(o))}</span>}</span>
                           {o.steps.length > 1 && (
                             <ul className="payopt__s">{o.steps.map((x) => (<li key={x.id}><span>{x.label}</span><span>{brl(x.amount)}</span></li>))}</ul>
                           )}

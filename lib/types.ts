@@ -55,7 +55,7 @@ export type Plan = {
   /** benefícios em destaque no cartão do plano; se vazio, o cartão lista os itens do escopo */
   highlights?: string[];
   /** condições de pagamento alternativas (o cliente escolhe uma); o total é a soma das etapas */
-  paymentOptions?: { id: string; label: string; steps: { id: string; label: string; amount: number }[] }[];
+  paymentOptions?: { id: string; label: string; hideTotal?: boolean; steps: { id: string; label: string; amount: number }[] }[];
 };
 
 /** Linha da tabela comparativa; values segue a ordem dos planos. 'sim' e 'nao' viram ícones. */

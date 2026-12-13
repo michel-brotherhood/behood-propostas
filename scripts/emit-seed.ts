@@ -127,4 +127,4 @@ const upVn = `-- Feito por Michel Brotherhood\n-- Atualiza a proposta da Vanessa
   `  '$.createdAt', json_extract(data, '$.createdAt'), '$.client', json_extract(data, '$.client')\n` +
   `) WHERE json_extract(data, '$.client.name') = 'Vanessa Oliveira';\n`;
 writeFileSync(new URL('../db/update-vanessa.sql', import.meta.url), upVn);
-writeFileSync(new URL('../migrations/0005_update_vanessa.sql', import.meta.url), upVn);
+writeFileSync(new URL('../migrations/0006_update_vanessa.sql', import.meta.url), upVn);

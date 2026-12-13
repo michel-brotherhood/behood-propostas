@@ -34,6 +34,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
         'Testes dos fluxos de cadastro, busca e contato, no computador e no celular',
         'Publicação do site',
         'Orientação à cliente sobre como solicitar a liberação de perfis',
+        'Manutenção inclusa por 3 meses após a publicação: correção de erros e atualizações técnicas necessárias ao funcionamento do site',
       ]],
     ], { intro: 'Quem busca atendimento responde ao questionário, consulta os perfis aprovados que correspondem aos critérios e entra em contato diretamente com a profissional escolhida.' }),
 
@@ -52,6 +53,9 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
         'Otimização de velocidade e de uso no celular',
         'Cadastro do site no Google Search Console e envio do sitemap',
       ]],
+      ['Manutenção', [
+        'Manutenção inclusa por 3 meses após a publicação: correção de erros e atualizações técnicas necessárias ao funcionamento do site',
+      ]],
     ], {
       intro: 'Tudo do Essencial, com autonomia para a equipe da cliente aprovar os perfis e um site preparado para ser encontrado nos buscadores.',
       note: 'O SEO técnico prepara o site para ser encontrado; não garante posição nos resultados do Google.',
@@ -65,7 +69,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
   const essencial: Plan = {
     id: 'essencial', name: 'Plano Essencial', flag: 'Para começar', flagTone: 'cyan', price: 2040,
     tagline: 'Página de apresentação, área das profissionais e busca por questionário. A liberação dos perfis é feita pela Behood.',
-    delivery: '10 a 15 dias úteis', warranty: '30 dias de correção de erros após a publicação', revisions: '1 rodada, dentro do escopo',
+    delivery: '10 a 15 dias úteis', warranty: 'Manutenção inclusa por 3 meses após a publicação', revisions: '1 rodada, dentro do escopo',
     payment: 'Por etapas ou à vista', leadIn: '',
     schedule: [
       { id: uid(), name: 'Aceite e primeira entrega', range: '', detail: ['Alinhamento dos campos do perfil, das perguntas do questionário e das regras de busca'], delivery: 'Página de apresentação, na própria semana do aceite' },
@@ -74,7 +78,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       { id: uid(), name: 'Ajustes, testes e publicação', range: '', detail: ['Aplicação dos ajustes acordados, testes finais, publicação e orientação à cliente'] },
     ],
     paymentOptions: [
-      { id: uid(), label: 'Opção 1 · R$ 2.400 por etapa', steps: steps([['50% na contratação', 1200], ['30% na apresentação da versão navegável com o fluxo completo', 720], ['20% na entrega final', 480]]) },
+      { id: uid(), label: 'Opção 1 · Em 3 etapas', hideTotal: true, steps: steps([['50% na contratação', 1200], ['30% na apresentação da versão navegável com o fluxo completo', 720], ['20% na entrega final', 480]]) },
       { id: uid(), label: 'Opção 2 · À vista, com 15% de desconto', steps: steps([['À vista na contratação (desconto de R$ 360)', 2040]]) },
     ],
     highlights: [
@@ -82,14 +86,15 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       'Cadastro, login e perfil próprio para as psicólogas',
       'Questionário público e resultados, sem criar conta',
       'Contato direto com a profissional escolhida',
-      '1 rodada de ajustes e 30 dias de correção de erros',
+      '1 rodada de ajustes',
+      'Manutenção inclusa por 3 meses após a publicação',
     ],
   };
 
   const completo: Plan = {
-    id: 'completo', name: 'Plano Completo', flag: 'Com painel e SEO', flagTone: 'warm', price: 3570,
+    id: 'completo', name: 'Plano Completo', flag: 'Com painel e SEO', flagTone: 'warm', price: 3000,
     tagline: 'Tudo do Essencial, com painel para aprovar os perfis e SEO técnico para o site ser encontrado.',
-    delivery: '15 a 20 dias úteis', warranty: '30 dias de correção de erros após a publicação', revisions: '1 rodada, dentro do escopo',
+    delivery: '10 a 15 dias úteis', warranty: 'Manutenção inclusa por 3 meses após a publicação', revisions: '1 rodada, dentro do escopo',
     payment: 'Por etapas ou à vista', leadIn: 'Tudo do Essencial, e ainda:',
     schedule: [
       { id: uid(), name: 'Aceite e primeira entrega', range: '', detail: ['Alinhamento dos campos do perfil, das perguntas do questionário e das regras de busca e aprovação'], delivery: 'Página de apresentação, na própria semana do aceite' },
@@ -98,14 +103,15 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       { id: uid(), name: 'SEO, ajustes, testes e publicação', range: '', detail: ['Configuração do SEO técnico, ajustes acordados, testes finais, publicação e orientação à equipe'] },
     ],
     paymentOptions: [
-      { id: uid(), label: 'Opção 1 · R$ 4.200 por etapa', steps: steps([['50% na contratação', 2100], ['30% na apresentação da versão navegável com o fluxo completo', 1260], ['20% na entrega final', 840]]) },
-      { id: uid(), label: 'Opção 2 · À vista, com 15% de desconto', steps: steps([['À vista na contratação (desconto de R$ 630)', 3570]]) },
+      { id: uid(), label: 'Opção 1 · Em 3 etapas', hideTotal: true, steps: steps([['50% na contratação', 2100], ['30% na apresentação da versão navegável com o fluxo completo', 1260], ['20% na entrega final', 840]]) },
+      { id: uid(), label: 'Opção 2 · À vista, com desconto', steps: steps([['À vista na contratação (desconto de R$ 1.200)', 3000]]) },
     ],
     highlights: [
       'Painel administrativo para aprovar ou recusar cadastros',
       'SEO técnico: indexação, títulos, descrições e velocidade',
       'Google Search Console configurado',
       'Aprovação do CRP pela própria equipe da cliente',
+      'Manutenção inclusa por 3 meses após a publicação',
     ],
   };
 
@@ -118,6 +124,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
     row('Aprovação do CRP', 'Pela Behood, sob solicitação', 'No painel, pela equipe da cliente'),
     row('Painel administrativo', 'não', 'sim'),
     row('SEO técnico', 'não', 'sim'),
+    row('Manutenção inclusa', '3 meses', '3 meses'),
     row('Prazo estimado', '', '', 'delivery'),
     row('Investimento', '', '', 'price'),
   ];
@@ -129,7 +136,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
     status: 'rascunho',
     createdAt: iso, updatedAt: iso,
     validityDays: 15,
-    briefing: 'Vanessa Oliveira. Primeira versão de um site de busca por psicólogas, inspirado na jornada da PsicoMatch. Tom profissional e direto. Dois planos: Essencial (R$ 2.400 por etapa 50/30/20 ou R$ 2.040 à vista, sem painel administrativo, 10 a 15 dias úteis) e Completo (R$ 4.200 por etapa 50/30/20 ou R$ 3.570 à vista, com painel e SEO técnico, 15 a 20 dias úteis). Primeira entrega na semana do aceite.',
+    briefing: 'Vanessa Oliveira. Primeira versão de um site de busca por psicólogas, inspirado na jornada da PsicoMatch. Tom profissional e direto. Dois planos: Essencial (R$ 2.400 por etapa 50/30/20 ou R$ 2.040 à vista, sem painel administrativo) e Completo (R$ 4.200 por etapa 50/30/20 ou R$ 3.000 à vista, com painel e SEO técnico). Prazo de 10 a 15 dias úteis nos dois. Manutenção inclusa por 3 meses, depois negociada. Primeira entrega na semana do aceite.',
     client: { name: 'Vanessa Oliveira', company: '', contact: '', segment: 'Psicologia' },
     headline: 'Site de busca por psicólogas: primeira versão',
     understanding: 'Apresentar o projeto e permitir que pessoas encontrem psicólogas por meio de um questionário público. As profissionais cadastram e atualizam seus próprios perfis, e os cadastros são aprovados após a conferência do CRP. Quem busca atendimento consulta os perfis aprovados que correspondem aos critérios selecionados e entra em contato diretamente com a profissional escolhida. Apresentamos dois planos, Essencial e Completo; você escolhe um deles e os valores não se somam.',
@@ -140,9 +147,10 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
       'Validade: 15 dias corridos.',
       'Os planos são alternativas independentes: você escolhe um e os valores não se somam.',
       'Plano Essencial: R$ 2.400 por etapa (50% na contratação, R$ 1.200; 30% na apresentação da versão navegável com o fluxo completo, R$ 720; 20% na entrega final, R$ 480) ou R$ 2.040 à vista na contratação, com desconto de 15%, equivalente a R$ 360. Prazo estimado de 10 a 15 dias úteis.',
-      'Plano Completo: R$ 4.200 por etapa (50% na contratação, R$ 2.100; 30% na apresentação da versão navegável com o fluxo completo, R$ 1.260; 20% na entrega final, R$ 840) ou R$ 3.570 à vista na contratação, com desconto de 15%, equivalente a R$ 630. Prazo estimado de 15 a 20 dias úteis.',
+      'Plano Completo: R$ 4.200 por etapa (50% na contratação, R$ 2.100; 30% na apresentação da versão navegável com o fluxo completo, R$ 1.260; 20% na entrega final, R$ 840) ou R$ 3.000 à vista na contratação, com desconto de R$ 1.200. Prazo estimado de 10 a 15 dias úteis.',
       'Com o aceite da proposta, a primeira entrega acontece na própria semana: a página de apresentação, para validação.',
-      'Os dois planos incluem uma rodada de ajustes dentro do escopo e 30 dias após a publicação para correção de erros nas funcionalidades entregues.',
+      'Os dois planos incluem uma rodada de ajustes dentro do escopo e manutenção por 3 meses após a publicação, para correção de erros e atualizações técnicas necessárias ao funcionamento do site.',
+      'Após 3 meses de uso, a manutenção será negociada.',
       'No plano Essencial, a liberação dos perfis é feita pela Behood, a partir da aprovação informada pela cliente. No plano Completo, a aprovação é feita pela equipe da cliente no painel administrativo.',
       'O SEO técnico do plano Completo prepara o site para ser encontrado nos buscadores; não garante posição nos resultados do Google.',
       'Domínio, hospedagem e eventuais serviços de terceiros são pagos à parte.',
@@ -153,7 +161,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
     budgetHint: { min: null, max: null },
     pricesReviewed: true,
     plans: [essencial, completo], comparison,
-    scheduleNote: 'Prazo estimado de 10 a 15 dias úteis no plano Essencial e de 15 a 20 dias úteis no plano Completo, contado a partir do aceite, do pagamento inicial e do recebimento dos materiais necessários. A primeira entrega, a página de apresentação, acontece na própria semana do aceite. Se o esboço ainda estiver em elaboração, combinamos um conteúdo inicial para a página.',
+    scheduleNote: 'Prazo estimado de 10 a 15 dias úteis nos dois planos, contado a partir do aceite, do pagamento inicial e do recebimento dos materiais necessários. A primeira entrega, a página de apresentação, acontece na própria semana do aceite. Se o esboço ainda estiver em elaboração, combinamos um conteúdo inicial para a página.',
     sections, showPortfolio: true, planStyle: 'alternatives',
   };
 }

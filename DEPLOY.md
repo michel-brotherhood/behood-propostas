@@ -91,10 +91,11 @@ A proposta da Zostty já criada no banco **não** é atualizada pelo `npm run se
 ## Proposta Vanessa Oliveira (site de busca por psicólogas)
 Criada como **rascunho** em `db/seed-vanessa.sql` (idempotente: rodar de novo não duplica nem altera outras propostas). O link só existe após **Publicar link** no painel.
 - Dois planos alternativos, cada um com duas condições de pagamento (por etapas 50/30/20 ou à vista com 15% de desconto):
-  - **Essencial**: R$ 2.400 por etapa (1.200 + 720 + 480) ou R$ 2.040 à vista. Sem painel administrativo (a Behood libera os perfis aprovados pela cliente) e sem SEO. 10 a 15 dias úteis.
-  - **Completo** (recomendado): R$ 4.200 por etapa (2.100 + 1.260 + 840) ou R$ 3.570 à vista. Painel administrativo + SEO técnico. 15 a 20 dias úteis.
+  - **Essencial**: R$ 2.400 por etapa (1.200 + 720 + 480, total não exibido no cartão) ou R$ 2.040 à vista. Sem painel administrativo (a Behood libera os perfis aprovados pela cliente) e sem SEO.
+  - **Completo** (recomendado): R$ 4.200 por etapa (2.100 + 1.260 + 840, total não exibido no cartão) ou R$ 3.000 à vista (desconto de R$ 1.200). Painel administrativo + SEO técnico.
+  - Prazo de 10 a 15 dias úteis nos dois. Manutenção inclusa por 3 meses após a publicação; depois, negociada.
 - Primeira entrega (página de apresentação) na semana do aceite. Operacionalmente, no Essencial cada aprovação de CRP exige uma ação da Behood.
-- A migração `0005_update_vanessa.sql` reescreve o conteúdo da Vanessa já criada pela 0004 (mantém id, número, status, cliente e slug). Se ela já tinha link publicado, use **Atualizar link** no painel.
+- As migrações `0005` e `0006_update_vanessa.sql` reescrevem o conteúdo da Vanessa já criada pela 0004 (mantém id, número, status, cliente e slug). Se ela já tinha link publicado, use **Atualizar link** no painel.
 - Ordem do documento: objetivo → escopo → etapas e prazo → investimento → próximo passo → condições → aceite.
 - Para criar no banco: `npx wrangler d1 execute propostas-behood --remote --file=db/seed-vanessa.sql` (ou `npm run setup`).
 
