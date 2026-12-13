@@ -403,7 +403,7 @@ function PlansDoc({ p, mode, who, until, expired, sel, setSel, totals, onAccept 
             );
           })}
         </div>
-        <p className="log__note doc-pay">{single ? 'Investimento único, já incluindo os itens descritos nesta proposta.' : alt ? 'Os planos são alternativas independentes: você escolhe um plano e uma condição de pagamento, e os valores não se somam.' : 'Você contrata apenas um dos planos. Valores já incluem os itens descritos em cada plano.'}</p>
+        <p className="log__note doc-pay">{single && alt ? 'Escolha uma das condições de pagamento. O escopo é o mesmo nas duas opções.' : single ? 'Investimento único, já incluindo os itens descritos nesta proposta.' : alt ? 'Os planos são alternativas independentes: você escolhe um plano e uma condição de pagamento, e os valores não se somam.' : 'Você contrata apenas um dos planos. Valores já incluem os itens descritos em cada plano.'}</p>
       </Panel>
 
       {secs('after')}
