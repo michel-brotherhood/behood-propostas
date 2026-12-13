@@ -70,7 +70,7 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
 
   const essencial: Plan = {
     id: 'essencial', name: 'Plano Essencial', flag: 'Para começar', flagTone: 'cyan', price: 2040,
-    tagline: 'Página de apresentação, área das profissionais e busca por questionário. Aprovação manual do CRP pela Behood.',
+    tagline: 'Página de apresentação, área das profissionais e busca por questionário. Aprovação manual do CRP.',
     delivery: '10 a 15 dias úteis', warranty: 'Manutenção inclusa por 3 meses após a publicação', revisions: '1 rodada, dentro do escopo',
     payment: 'Por etapas ou à vista', leadIn: '',
     schedule: [
@@ -123,8 +123,8 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
     row('Cadastro, login e perfil das psicólogas', 'sim', 'sim'),
     row('Questionário público e resultados', 'sim', 'sim'),
     row('Contato direto com a profissional', 'sim', 'sim'),
-    row('Quem aprova o CRP', 'Manual, pela Behood', 'A equipe da cliente, direto no painel'),
-    row('Quando o perfil é publicado', 'Quando a Behood publica', 'Na hora da aprovação'),
+    row('Aprovação do CRP', 'Conferência manual', 'Aprovação direta no painel'),
+    row('Publicação do perfil', 'Após a conferência manual', 'Imediata, após a aprovação'),
     row('Painel administrativo', 'não', 'sim'),
     row('SEO técnico', 'não', 'sim'),
     row('Manutenção inclusa', '3 meses', '3 meses'),
