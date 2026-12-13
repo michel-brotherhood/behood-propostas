@@ -1,16 +1,16 @@
 /* Feito por Michel Brotherhood */
 import { uid } from '../engine';
-import type { DocSection, Plan, Proposal } from '../types';
+import type { ComparisonRow, DocSection, Plan, Proposal } from '../types';
 
 const sec = (where: DocSection['where'], label: string, title: string, groups: [string, string[]][], extra: { intro?: string; note?: string } = {}): DocSection => ({
   id: uid(), where, label, title, ...extra, groups: groups.map(([t, items]) => ({ id: uid(), title: t, items })),
 });
 const steps = (rows: [string, number][]) => rows.map(([label, amount]) => ({ id: uid(), label, amount }));
 
-/** Proposta da Vanessa Oliveira: primeira versão de um site de busca por psicólogas. Um escopo, duas condições de pagamento. Rascunho. */
+/** Proposta da Vanessa Oliveira: primeira versão de um site de busca por psicólogas. Dois planos alternativos (Essencial e Completo). Rascunho. */
 export function buildVanessa(seq = 5, now = new Date()): Proposal {
   const sections: DocSection[] = [
-    sec('scope', 'Escopo', 'Escopo da primeira versão', [
+    sec('scope', 'Essencial', 'Plano Essencial · O que está incluído', [
       ['1. Página de apresentação', [
         'Página responsiva para apresentar o projeto',
         'Direcionamento dos visitantes ao questionário e das profissionais ao cadastro',
@@ -20,9 +20,9 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
         'Cadastro, login e edição do próprio perfil',
         'Campos definidos no início do projeto: CRP, apresentação, dados de contato e informações usadas nos filtros, como especialidade e modalidade de atendimento',
       ]],
-      ['3. Aprovação manual do CRP', [
-        'Painel administrativo simples para a equipe da cliente consultar cadastros pendentes, conferir o CRP e aprovar ou recusar perfis',
-        'Apenas perfis aprovados aparecem nos resultados públicos',
+      ['3. Liberação dos perfis', [
+        'A cliente confere o CRP de cada cadastro e informa à Behood quais perfis liberar',
+        'A Behood publica os perfis aprovados; apenas eles aparecem nos resultados públicos',
       ]],
       ['4. Questionário público e resultados', [
         'Visitantes respondem ao questionário e consultam os resultados sem criar conta',
@@ -31,41 +31,96 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
         'Acesso direto, em cada perfil, ao canal de contato informado pela profissional',
       ]],
       ['5. Publicação e entrega', [
-        'Testes dos fluxos de cadastro, aprovação, busca e contato, no computador e no celular',
+        'Testes dos fluxos de cadastro, busca e contato, no computador e no celular',
         'Publicação do site',
-        'Orientação à equipe sobre a aprovação de cadastros',
+        'Orientação à cliente sobre como solicitar a liberação de perfis',
       ]],
     ], { intro: 'Quem busca atendimento responde ao questionário, consulta os perfis aprovados que correspondem aos critérios e entra em contato diretamente com a profissional escolhida.' }),
 
+    sec('scope', 'Completo', 'Plano Completo · O que está incluído', [
+      ['Tudo do plano Essencial', [
+        'Página de apresentação, área reservada para psicólogas, questionário público, resultados e publicação',
+      ]],
+      ['Painel administrativo e aprovação do CRP', [
+        'Painel simples para a equipe da cliente consultar cadastros pendentes, conferir o CRP e aprovar ou recusar perfis, sem depender da Behood',
+        'Apenas perfis aprovados aparecem nos resultados públicos',
+      ]],
+      ['SEO técnico', [
+        'Título, descrição e endereço amigável em cada página pública',
+        'Sitemap e arquivo robots, para os buscadores encontrarem e indexarem o site',
+        'Dados estruturados básicos e imagem de compartilhamento para redes sociais e WhatsApp',
+        'Otimização de velocidade e de uso no celular',
+        'Cadastro do site no Google Search Console e envio do sitemap',
+      ]],
+    ], {
+      intro: 'Tudo do Essencial, com autonomia para a equipe da cliente aprovar os perfis e um site preparado para ser encontrado nos buscadores.',
+      note: 'O SEO técnico prepara o site para ser encontrado; não garante posição nos resultados do Google.',
+    }),
+
     sec('after', 'Próximo passo', 'Próximo passo', [], {
-      intro: 'Escolha a forma de pagamento e confirme a proposta para combinarmos a data de início.',
+      intro: 'Escolha o plano e a forma de pagamento, e confirme a proposta para combinarmos a data de início.',
     }),
   ];
 
-  const plan: Plan = {
-    id: 'essencial', name: 'Site de busca por psicólogas · 1ª versão', flag: '', flagTone: 'cyan', price: 3570,
-    tagline: 'Página de apresentação, área das profissionais, aprovação de CRP e busca por questionário.',
-    delivery: '15 a 25 dias úteis', warranty: '30 dias de correção de erros após a publicação', revisions: '1 rodada, dentro do escopo',
+  const essencial: Plan = {
+    id: 'essencial', name: 'Plano Essencial', flag: 'Para começar', flagTone: 'cyan', price: 2040,
+    tagline: 'Página de apresentação, área das profissionais e busca por questionário. A liberação dos perfis é feita pela Behood.',
+    delivery: '10 a 15 dias úteis', warranty: '30 dias de correção de erros após a publicação', revisions: '1 rodada, dentro do escopo',
     payment: 'Por etapas ou à vista', leadIn: '',
     schedule: [
-      { id: uid(), name: 'Alinhamento', range: '', detail: ['Página de apresentação, campos do perfil, perguntas do questionário e regras de busca e aprovação'] },
-      { id: uid(), name: 'Página pública e área profissional', range: '', detail: ['Desenvolvimento da página pública, do cadastro, do login e da área profissional'] },
+      { id: uid(), name: 'Aceite e primeira entrega', range: '', detail: ['Alinhamento dos campos do perfil, das perguntas do questionário e das regras de busca'], delivery: 'Página de apresentação, na própria semana do aceite' },
+      { id: uid(), name: 'Área profissional', range: '', detail: ['Desenvolvimento do cadastro, do login e do perfil das psicólogas'] },
+      { id: uid(), name: 'Questionário e resultados', range: '', detail: ['Desenvolvimento do questionário público, da busca e dos resultados'], delivery: 'Versão navegável com o fluxo completo, para validação da cliente' },
+      { id: uid(), name: 'Ajustes, testes e publicação', range: '', detail: ['Aplicação dos ajustes acordados, testes finais, publicação e orientação à cliente'] },
+    ],
+    paymentOptions: [
+      { id: uid(), label: 'Opção 1 · R$ 2.400 por etapa', steps: steps([['50% na contratação', 1200], ['30% na apresentação da versão navegável com o fluxo completo', 720], ['20% na entrega final', 480]]) },
+      { id: uid(), label: 'Opção 2 · À vista, com 15% de desconto', steps: steps([['À vista na contratação (desconto de R$ 360)', 2040]]) },
+    ],
+    highlights: [
+      'Página de apresentação responsiva',
+      'Cadastro, login e perfil próprio para as psicólogas',
+      'Questionário público e resultados, sem criar conta',
+      'Contato direto com a profissional escolhida',
+      '1 rodada de ajustes e 30 dias de correção de erros',
+    ],
+  };
+
+  const completo: Plan = {
+    id: 'completo', name: 'Plano Completo', flag: 'Com painel e SEO', flagTone: 'warm', price: 3570,
+    tagline: 'Tudo do Essencial, com painel para aprovar os perfis e SEO técnico para o site ser encontrado.',
+    delivery: '15 a 20 dias úteis', warranty: '30 dias de correção de erros após a publicação', revisions: '1 rodada, dentro do escopo',
+    payment: 'Por etapas ou à vista', leadIn: 'Tudo do Essencial, e ainda:',
+    schedule: [
+      { id: uid(), name: 'Aceite e primeira entrega', range: '', detail: ['Alinhamento dos campos do perfil, das perguntas do questionário e das regras de busca e aprovação'], delivery: 'Página de apresentação, na própria semana do aceite' },
+      { id: uid(), name: 'Página pública e área profissional', range: '', detail: ['Desenvolvimento do cadastro, do login e da área profissional'] },
       { id: uid(), name: 'Painel administrativo, questionário e resultados', range: '', detail: ['Desenvolvimento do painel administrativo, do questionário e dos resultados'], delivery: 'Versão navegável com o fluxo completo, para validação da cliente' },
-      { id: uid(), name: 'Ajustes, testes e publicação', range: '', detail: ['Aplicação dos ajustes acordados, testes finais, publicação e orientação à equipe'] },
+      { id: uid(), name: 'SEO, ajustes, testes e publicação', range: '', detail: ['Configuração do SEO técnico, ajustes acordados, testes finais, publicação e orientação à equipe'] },
     ],
     paymentOptions: [
       { id: uid(), label: 'Opção 1 · R$ 4.200 por etapa', steps: steps([['50% na contratação', 2100], ['30% na apresentação da versão navegável com o fluxo completo', 1260], ['20% na entrega final', 840]]) },
       { id: uid(), label: 'Opção 2 · À vista, com 15% de desconto', steps: steps([['À vista na contratação (desconto de R$ 630)', 3570]]) },
     ],
     highlights: [
-      'Página de apresentação responsiva',
-      'Cadastro, login e perfil próprio para as psicólogas',
-      'Aprovação manual do CRP em painel administrativo',
-      'Questionário público e resultados, sem criar conta',
-      'Contato direto com a profissional escolhida',
-      '1 rodada de ajustes e 30 dias de correção de erros',
+      'Painel administrativo para aprovar ou recusar cadastros',
+      'SEO técnico: indexação, títulos, descrições e velocidade',
+      'Google Search Console configurado',
+      'Aprovação do CRP pela própria equipe da cliente',
     ],
   };
+
+  const row = (label: string, a: string, b: string, link?: ComparisonRow['link']): ComparisonRow => ({ id: uid(), label, values: [a, b], ...(link ? { link } : {}) });
+  const comparison: ComparisonRow[] = [
+    row('Página de apresentação responsiva', 'sim', 'sim'),
+    row('Cadastro, login e perfil das psicólogas', 'sim', 'sim'),
+    row('Questionário público e resultados', 'sim', 'sim'),
+    row('Contato direto com a profissional', 'sim', 'sim'),
+    row('Aprovação do CRP', 'Pela Behood, sob solicitação', 'No painel, pela equipe da cliente'),
+    row('Painel administrativo', 'não', 'sim'),
+    row('SEO técnico', 'não', 'sim'),
+    row('Prazo estimado', '', '', 'delivery'),
+    row('Investimento', '', '', 'price'),
+  ];
 
   const iso = now.toISOString();
   return {
@@ -74,26 +129,31 @@ export function buildVanessa(seq = 5, now = new Date()): Proposal {
     status: 'rascunho',
     createdAt: iso, updatedAt: iso,
     validityDays: 15,
-    briefing: 'Vanessa Oliveira. Primeira versão de um site de busca por psicólogas, inspirado na jornada da PsicoMatch. Tom profissional e direto. Investimento: R$ 4.200 por etapa (50/30/20) ou R$ 3.570 à vista (15% de desconto). Prazo de 15 a 25 dias úteis.',
+    briefing: 'Vanessa Oliveira. Primeira versão de um site de busca por psicólogas, inspirado na jornada da PsicoMatch. Tom profissional e direto. Dois planos: Essencial (R$ 2.400 por etapa 50/30/20 ou R$ 2.040 à vista, sem painel administrativo, 10 a 15 dias úteis) e Completo (R$ 4.200 por etapa 50/30/20 ou R$ 3.570 à vista, com painel e SEO técnico, 15 a 20 dias úteis). Primeira entrega na semana do aceite.',
     client: { name: 'Vanessa Oliveira', company: '', contact: '', segment: 'Psicologia' },
     headline: 'Site de busca por psicólogas: primeira versão',
-    understanding: 'Apresentar o projeto e permitir que pessoas encontrem psicólogas por meio de um questionário público. As profissionais cadastram e atualizam seus próprios perfis. A equipe da cliente confere o CRP e aprova os cadastros. Quem busca atendimento consulta os perfis aprovados que correspondem aos critérios selecionados e entra em contato diretamente com a profissional escolhida.',
+    understanding: 'Apresentar o projeto e permitir que pessoas encontrem psicólogas por meio de um questionário público. As profissionais cadastram e atualizam seus próprios perfis, e os cadastros são aprovados após a conferência do CRP. Quem busca atendimento consulta os perfis aprovados que correspondem aos critérios selecionados e entra em contato diretamente com a profissional escolhida. Apresentamos dois planos, Essencial e Completo; você escolhe um deles e os valores não se somam.',
     goals: [],
-    items: [], usePackages: true, recommended: 'essencial', phases: [], deadlineDays: null,
+    items: [], usePackages: true, recommended: 'completo', phases: [], deadlineDays: null,
     payment: { entryPct: 0, method: '', installments: '' },
     terms: [
       'Validade: 15 dias corridos.',
-      'Investimento: R$ 4.200 por etapa (50% na contratação, R$ 2.100; 30% na apresentação da versão navegável com o fluxo completo, R$ 1.260; 20% na entrega final, R$ 840) ou R$ 3.570 à vista na contratação, com desconto de 15% sobre o valor total, equivalente a R$ 630.',
-      'O valor inclui uma rodada de ajustes dentro do escopo e 30 dias após a publicação para correção de erros nas funcionalidades entregues.',
+      'Os planos são alternativas independentes: você escolhe um e os valores não se somam.',
+      'Plano Essencial: R$ 2.400 por etapa (50% na contratação, R$ 1.200; 30% na apresentação da versão navegável com o fluxo completo, R$ 720; 20% na entrega final, R$ 480) ou R$ 2.040 à vista na contratação, com desconto de 15%, equivalente a R$ 360. Prazo estimado de 10 a 15 dias úteis.',
+      'Plano Completo: R$ 4.200 por etapa (50% na contratação, R$ 2.100; 30% na apresentação da versão navegável com o fluxo completo, R$ 1.260; 20% na entrega final, R$ 840) ou R$ 3.570 à vista na contratação, com desconto de 15%, equivalente a R$ 630. Prazo estimado de 15 a 20 dias úteis.',
+      'Com o aceite da proposta, a primeira entrega acontece na própria semana: a página de apresentação, para validação.',
+      'Os dois planos incluem uma rodada de ajustes dentro do escopo e 30 dias após a publicação para correção de erros nas funcionalidades entregues.',
+      'No plano Essencial, a liberação dos perfis é feita pela Behood, a partir da aprovação informada pela cliente. No plano Completo, a aprovação é feita pela equipe da cliente no painel administrativo.',
+      'O SEO técnico do plano Completo prepara o site para ser encontrado nos buscadores; não garante posição nos resultados do Google.',
       'Domínio, hospedagem e eventuais serviços de terceiros são pagos à parte.',
-      'O prazo de 15 a 25 dias úteis é contado a partir da confirmação do projeto, do pagamento inicial e do alinhamento dos campos e materiais necessários para começar.',
+      'O prazo é contado a partir do aceite, do pagamento inicial e do recebimento dos campos e materiais necessários para começar.',
       'A busca funciona com os critérios selecionados no questionário.',
       'Fora do escopo desta primeira versão: pontuação de compatibilidade, validação automática do CRP, cadastro para visitantes, agendamento e pagamentos de sessões.',
     ],
     budgetHint: { min: null, max: null },
     pricesReviewed: true,
-    plans: [plan], comparison: [],
-    scheduleNote: 'Prazo estimado de 15 a 25 dias úteis, contado a partir da confirmação do projeto, do pagamento inicial e do alinhamento dos campos e materiais necessários para começar. Se o esboço ainda estiver em elaboração, combinamos um conteúdo inicial para a página de apresentação.',
+    plans: [essencial, completo], comparison,
+    scheduleNote: 'Prazo estimado de 10 a 15 dias úteis no plano Essencial e de 15 a 20 dias úteis no plano Completo, contado a partir do aceite, do pagamento inicial e do recebimento dos materiais necessários. A primeira entrega, a página de apresentação, acontece na própria semana do aceite. Se o esboço ainda estiver em elaboração, combinamos um conteúdo inicial para a página.',
     sections, showPortfolio: true, planStyle: 'alternatives',
   };
 }

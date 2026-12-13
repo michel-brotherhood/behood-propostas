@@ -118,3 +118,13 @@ writeFileSync(
     `SELECT ${q(vn.id)}, ${q(vslug)}, json_set(json(${q(JSON.stringify(vn))}), '$.number', 'BH-' || strftime('%Y', 'now') || '-' || printf('%03d', (SELECT COUNT(*) + 1 FROM proposals))), NULL, NULL, ${q(ts)}, ${q(ts)}\n` +
     `WHERE NOT EXISTS (SELECT 1 FROM proposals WHERE json_extract(data, '$.client.name') = 'Vanessa Oliveira');\n`,
 );
+
+// Vanessa já existente: reescreve o conteúdo com os dois planos (Essencial e Completo). Mantém id, número, status, cliente e slug.
+const upVn = `-- Feito por Michel Brotherhood\n-- Atualiza a proposta da Vanessa Oliveira: dois planos (Essencial e Completo), SEO no Completo, prazo de 10 a 20 dias úteis e primeira entrega na semana do aceite.\n` +
+  `-- Perde edições manuais feitas no conteúdo pelo painel. Mantém id, número, status, cliente e slug. O link público só muda após "Atualizar link".\n` +
+  `UPDATE proposals SET updated_at = ${q(ts)}, data = json_set(json(${q(JSON.stringify(vn))}),\n` +
+  `  '$.id', id, '$.number', json_extract(data, '$.number'), '$.status', json_extract(data, '$.status'),\n` +
+  `  '$.createdAt', json_extract(data, '$.createdAt'), '$.client', json_extract(data, '$.client')\n` +
+  `) WHERE json_extract(data, '$.client.name') = 'Vanessa Oliveira';\n`;
+writeFileSync(new URL('../db/update-vanessa.sql', import.meta.url), upVn);
+writeFileSync(new URL('../migrations/0005_update_vanessa.sql', import.meta.url), upVn);
