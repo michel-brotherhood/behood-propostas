@@ -93,3 +93,8 @@ Criada como **rascunho** em `db/seed-vanessa.sql` (idempotente: rodar de novo n�
 - Um escopo e duas condições de pagamento: R$ 4.200 por etapa (50/30/20: R$ 2.100 + R$ 1.260 + R$ 840) ou R$ 3.570 à vista (15% de desconto, R$ 630). Prazo de 15 a 25 dias úteis.
 - Ordem do documento: objetivo → escopo → etapas e prazo → investimento → próximo passo → condições → aceite.
 - Para criar no banco: `npx wrangler d1 execute propostas-behood --remote --file=db/seed-vanessa.sql` (ou `npm run setup`).
+
+## Deploy automático com banco (Workers Builds)
+Propostas novas entram como migração em `migrations/` (INSERT idempotente, sempre como rascunho). Para o deploy aplicar sozinho, em Cloudflare → Worker `propostas-behood` → Settings → Builds, troque o **Deploy command** para:
+`npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`
+O token de build precisa de permissão **D1: Edit**. Depois disso, cada merge na `main` publica o site e cria as propostas novas no banco; é só abrir o painel e clicar em **Publicar link**.
