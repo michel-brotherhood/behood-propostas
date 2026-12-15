@@ -7,6 +7,7 @@ import { buildGrael } from '../lib/seed/grael';
 import { buildRioTotal } from '../lib/seed/rioTotal';
 import { buildZostty } from '../lib/seed/zostty';
 import { buildVanessa } from '../lib/seed/vanessa';
+import { buildSilvio } from '../lib/seed/silvio';
 
 const p = buildBravus(1, new Date());
 const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
@@ -127,4 +128,14 @@ const upVn = `-- Feito por Michel Brotherhood\n-- Atualiza a proposta da Vanessa
   `  '$.createdAt', json_extract(data, '$.createdAt'), '$.client', json_extract(data, '$.client')\n` +
   `) WHERE json_extract(data, '$.client.name') = 'Vanessa Oliveira';\n`;
 writeFileSync(new URL('../db/update-vanessa.sql', import.meta.url), upVn);
-writeFileSync(new URL('../migrations/0009_update_vanessa.sql', import.meta.url), upVn);
+// (migrações de update da Vanessa já foram geradas e não devem ser reescritas)
+
+// Silvio Bamboli (blog de finanças pessoais): rascunho (sem link publicado). Idempotente e sem tocar em nenhuma outra proposta.
+const sv = buildSilvio(6, new Date());
+const sslug = Array.from(randomBytes(10), (b) => alphabet[b % alphabet.length]).join('');
+const svSql = `-- Feito por Michel Brotherhood\n-- Silvio Bamboli como RASCUNHO: published_data NULL = link desativado. Não altera outras propostas.\n` +
+  `INSERT INTO proposals (id, slug, data, published_data, published_at, created_at, updated_at)\n` +
+  `SELECT ${q(sv.id)}, ${q(sslug)}, json_set(json(${q(JSON.stringify(sv))}), '$.number', 'BH-' || strftime('%Y', 'now') || '-' || printf('%03d', (SELECT COUNT(*) + 1 FROM proposals))), NULL, NULL, ${q(ts)}, ${q(ts)}\n` +
+  `WHERE NOT EXISTS (SELECT 1 FROM proposals WHERE json_extract(data, '$.client.name') = 'Silvio Bamboli');\n`;
+writeFileSync(new URL('../db/seed-silvio.sql', import.meta.url), svSql);
+writeFileSync(new URL('../migrations/0010_seed_silvio.sql', import.meta.url), svSql);

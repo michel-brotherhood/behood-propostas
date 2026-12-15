@@ -7,7 +7,8 @@ import { Lines } from './Lines';
 
 const WHERE: Record<DocSection['where'], string> = {
   intro: 'Antes do escopo',
-  scope: 'Depois do escopo, antes do cronograma',
+  scope: 'Depois do escopo, antes do comparativo',
+  mid: 'Depois do comparativo, antes do investimento',
   after: 'Depois do investimento',
 };
 

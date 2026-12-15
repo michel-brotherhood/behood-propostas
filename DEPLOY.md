@@ -103,3 +103,9 @@ Criada como **rascunho** em `db/seed-vanessa.sql` (idempotente: rodar de novo n�
 Propostas novas entram como migração em `migrations/` (INSERT idempotente, sempre como rascunho). Para o deploy aplicar sozinho, em Cloudflare → Worker `propostas-behood` → Settings → Builds, troque o **Deploy command** para:
 `npm run deploy:ci`
 (o script aplica as migrações e faz o deploy; evita problemas de interpretação do comando encadeado na Cloudflare). O token de build precisa de permissão **D1: Edit**. Depois disso, cada merge na `main` publica o site e cria as propostas novas no banco; é só abrir o painel e clicar em **Publicar link**.
+
+## Proposta Silvio Bamboli (blog de finanças pessoais)
+Criada como **rascunho** pela migração `0010_seed_silvio.sql` (também em `db/seed-silvio.sql`; idempotente). O link só existe após **Publicar link** no painel.
+- Dois planos alternativos, pagamento 50% na contratação + 50% na conclusão: **Essencial** R$ 2.500 (1.250 + 1.250, 10 dias úteis) e **Personalizado** R$ 4.500 (2.250 + 2.250, 20 dias úteis). Suporte de 30 dias nos dois.
+- Ordem do documento segue o briefing: apresentação → comparativo → publicação → publicidade e afiliados → ajustes → processo → responsabilidades → não incluído → prazo e suporte → investimento → próximo passo → condições → aceite.
+- Novo tipo de seção `mid` (depois do comparativo, antes do investimento), disponível também no editor de seções do painel.

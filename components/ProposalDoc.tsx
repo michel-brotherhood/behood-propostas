@@ -318,6 +318,8 @@ function PlansDoc({ p, mode, who, until, expired, sel, setSel, totals, onAccept 
         </Panel>
       )}
 
+      {secs('mid')}
+
       {plans.some((x) => x.schedule.length > 0) && <Panel label="Cronograma" title={single ? 'Etapas e prazo' : 'Prazo de cada plano'} className="log--wide">
         <div className="sch-grid">
           {plans.map((pl) => (

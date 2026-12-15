@@ -76,8 +76,8 @@ export type DocSection = {
   intro?: string;
   groups: { id: string; title: string; items: string[] }[];
   note?: string;
-  /** intro = antes de "O que será entregue" · scope = depois dele, antes do cronograma · after = depois do investimento */
-  where: 'intro' | 'scope' | 'after';
+  /** intro = antes de "O que será entregue" · scope = depois dele, antes do comparativo · mid = depois do comparativo, antes do cronograma e do investimento · after = depois do investimento */
+  where: 'intro' | 'scope' | 'mid' | 'after';
 };
 
 export type Extracted = {

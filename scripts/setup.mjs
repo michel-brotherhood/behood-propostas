@@ -99,5 +99,6 @@ wr('d1', 'execute', NAME, '--remote', '--file=db/seed-zostty.sql');
 // Vanessa Oliveira (site de busca por psicólogas) como rascunho (idempotente; link NÃO publicado)
 log('Vanessa Oliveira (rascunho)');
 wr('d1', 'execute', NAME, '--remote', '--file=db/seed-vanessa.sql');
+wr('d1', 'execute', NAME, '--remote', '--file=db/seed-silvio.sql');
 
 console.log('\n\x1b[32m✔ Pronto.\x1b[0m Abra a URL do Worker impressa acima, entre com a senha e veja a BRAVUS, o Projeto Grael, a Revista Rio Total e a Zostty (rascunhos) em "Propostas".');
